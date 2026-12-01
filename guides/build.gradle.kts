@@ -34,6 +34,8 @@ dependencies {
 }
 micronautBuild {
     testFramework = TestFramework.JUNIT6
+    // 1.0.0 is the first stable release: its API is not held to the 0.x one
+    binaryCompatibility.enabledAfter("1.0.0")
 }
 java {
     sourceCompatibility = JavaVersion.toVersion("25")
