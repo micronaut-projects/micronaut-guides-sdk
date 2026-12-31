@@ -31,7 +31,12 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.File;
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static io.micronaut.guides.core.GuideUtils.FEATURES_PREFIXES;
@@ -408,8 +413,8 @@ public class Guide {
      */
     public @Nullable List<BuildTool> getBuildTools() {
         return buildTools == null
-                ? List.of(BuildTool.GRADLE, BuildTool.MAVEN)
-                : buildTools;
+            ? List.of(BuildTool.GRADLE, BuildTool.MAVEN)
+            : buildTools;
     }
 
     /**

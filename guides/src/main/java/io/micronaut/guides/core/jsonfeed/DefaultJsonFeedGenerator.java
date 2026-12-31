@@ -17,7 +17,8 @@ package io.micronaut.guides.core.jsonfeed;
 
 import io.micronaut.core.annotation.Internal;
 import io.micronaut.core.annotation.NonNull;
-import io.micronaut.guides.core.*;
+import io.micronaut.guides.core.Guide;
+import io.micronaut.guides.core.GuidesConfiguration;
 import io.micronaut.json.JsonMapper;
 import io.micronaut.rss.jsonfeed.JsonFeed;
 import io.micronaut.rss.jsonfeed.JsonFeedAuthor;
@@ -85,20 +86,20 @@ class DefaultJsonFeedGenerator implements JsonFeedGenerator {
 
     private JsonFeed.Builder jsonFeedBuilder() {
         return JsonFeed.builder()
-                .version(JsonFeed.VERSION_JSON_FEED_1_1)
-                .title(guidesConfiguration.getTitle())
-                .homePageUrl(guidesConfiguration.getHomePageUrl())
-                .feedUrl(jsonFeedConfiguration.getFeedUrl());
+            .version(JsonFeed.VERSION_JSON_FEED_1_1)
+            .title(guidesConfiguration.getTitle())
+            .homePageUrl(guidesConfiguration.getHomePageUrl())
+            .feedUrl(jsonFeedConfiguration.getFeedUrl());
     }
 
     private JsonFeedItem jsonFeedItem(Guide metadata) {
         JsonFeedItem.Builder jsonFeedItemBuilder = JsonFeedItem.builder()
-                .id(metadata.getSlug())
-                .title(metadata.getTitle())
-                .contentText(metadata.getIntro())
-                .language(RssLanguage.LANG_ENGLISH)
-                .datePublished(ZonedDateTime.of(metadata.getPublicationDate(), LocalTime.of(0, 0), ZoneOffset.UTC))
-                .url(guidesConfiguration.getHomePageUrl() + metadata.getSlug());
+            .id(metadata.getSlug())
+            .title(metadata.getTitle())
+            .contentText(metadata.getIntro())
+            .language(RssLanguage.LANG_ENGLISH)
+            .datePublished(ZonedDateTime.of(metadata.getPublicationDate(), LocalTime.of(0, 0), ZoneOffset.UTC))
+            .url(guidesConfiguration.getHomePageUrl() + metadata.getSlug());
         for (String author : metadata.getAuthors()) {
             jsonFeedItemBuilder.author(JsonFeedAuthor.builder().name(author).build());
         }

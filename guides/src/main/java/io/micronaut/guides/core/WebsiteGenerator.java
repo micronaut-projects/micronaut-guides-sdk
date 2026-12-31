@@ -36,9 +36,8 @@ public interface WebsiteGenerator {
      * @throws IOException if an I/O error occurs during generation
      */
     void generate(
-            @NonNull @NotNull File inputDirectory,
-            @NonNull @NotNull File outputDirectory) throws IOException;
-
+        @NonNull @NotNull File inputDirectory,
+        @NonNull @NotNull File outputDirectory) throws IOException;
 
     /**
      * Generates the guides website assets from the contents of the input directory and writes it to the output directory.
