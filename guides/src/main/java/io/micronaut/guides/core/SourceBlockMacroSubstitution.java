@@ -16,12 +16,17 @@
 package io.micronaut.guides.core;
 
 import io.micronaut.core.annotation.NonNull;
-import io.micronaut.guides.core.asciidoc.*;
+import io.micronaut.guides.core.asciidoc.AsciidocMacro;
+import io.micronaut.guides.core.asciidoc.Classpath;
+import io.micronaut.guides.core.asciidoc.IncludeDirective;
+import io.micronaut.guides.core.asciidoc.Range;
+import io.micronaut.guides.core.asciidoc.SourceBlock;
 
 import java.nio.file.Path;
 import java.util.Optional;
 
-import static io.micronaut.guides.core.MacroUtils.*;
+import static io.micronaut.guides.core.MacroUtils.findMacroLines;
+import static io.micronaut.guides.core.MacroUtils.resolveAsciidoctorLanguage;
 import static io.micronaut.guides.core.asciidoc.IncludeDirective.ATTRIBUTE_LINES;
 
 abstract class SourceBlockMacroSubstitution implements MacroSubstitution {
@@ -88,9 +93,9 @@ abstract class SourceBlockMacroSubstitution implements MacroSubstitution {
                 AsciidocMacro asciidocMacro = asciidocMacroOptional.get();
                 String appName = appName(asciidocMacro);
                 App app = guide.getApps().stream()
-                        .filter(a -> a.getName().equals(appName))
-                        .findFirst()
-                        .orElse(null);
+                    .filter(a -> a.getName().equals(appName))
+                    .findFirst()
+                    .orElse(null);
 
                 String condensedTarget = condensedTarget(asciidocMacro, option);
                 String[] arr;
@@ -116,7 +121,7 @@ abstract class SourceBlockMacroSubstitution implements MacroSubstitution {
                 String title = Path.of(target).normalize().toString().replace("{sourceDir}/" + slug + "/", "").replace(guideSourceService.guideSourceFolder(guide, option) + "/", "");
 
                 IncludeDirective.Builder includeDirectiveBuilder = IncludeDirective.builder().attributes(asciidocMacro.attributes())
-                        .target(target);
+                    .target(target);
                 if (getFileType() == FileType.CODE) {
                     Range range = new Range(getLicenseLoader().getNumberOfLines(), -1);
                     if (range.isValid() && asciidocMacro.attributes().stream().noneMatch(attribute -> attribute.key().equals(ATTRIBUTE_LINES))) {
@@ -124,11 +129,11 @@ abstract class SourceBlockMacroSubstitution implements MacroSubstitution {
                     }
                 }
                 String replacement = SourceBlock.builder()
-                        .title(title)
-                        .language(language)
-                        .includeDirective(includeDirectiveBuilder.build())
-                        .build()
-                        .toString();
+                    .title(title)
+                    .language(language)
+                    .includeDirective(includeDirectiveBuilder.build())
+                    .build()
+                    .toString();
                 str = str.replace(line, replacement);
             }
         }
@@ -166,14 +171,14 @@ abstract class SourceBlockMacroSubstitution implements MacroSubstitution {
      * @return The constructed source title as a String.
      */
     protected String sourceTitle(
-            String appName,
-            String condensedTarget,
-            Classpath classpath,
-            String language,
-            String packageName) {
+        String appName,
+        String condensedTarget,
+        Classpath classpath,
+        String language,
+        String packageName) {
         return (appName.equals(MacroSubstitution.APP_NAME_DEFAULT) ? "" : (appName + "/")) + sourceConventionFolder(classpath, language) + "/"
-                + (getFileType() == FileType.CODE ? (packageName.replace(".", "/") + "/") : "")
-                + condensedTarget;
+            + (getFileType() == FileType.CODE ? (packageName.replace(".", "/") + "/") : "")
+            + condensedTarget;
     }
 
     /**
@@ -189,15 +194,15 @@ abstract class SourceBlockMacroSubstitution implements MacroSubstitution {
      * @return The constructed source include path as a String.
      */
     protected String sourceInclude(
-            Guide guide,
-            String appName,
-            String condensedTarget,
-            Classpath classpath,
-            GuidesOption option,
-            String language,
-            String packageName) {
+        Guide guide,
+        String appName,
+        String condensedTarget,
+        Classpath classpath,
+        GuidesOption option,
+        String language,
+        String packageName) {
         return "{sourceDir}/" + guide.getSlug() + "/" + guideSourceService.guideSourceFolder(guide, option) + "/" +
-                sourceTitle(appName, condensedTarget, classpath, language, packageName);
+            sourceTitle(appName, condensedTarget, classpath, language, packageName);
     }
 
     private String sourceConventionFolder(Classpath classpath, String language) {

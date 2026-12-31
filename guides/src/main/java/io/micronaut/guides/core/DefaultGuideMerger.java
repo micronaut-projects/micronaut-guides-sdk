@@ -21,7 +21,13 @@ import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.WildcardType;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 /**
@@ -98,10 +104,10 @@ public class DefaultGuideMerger implements GuideMerger {
 
     private <T extends App> List<T> mergeApps(List<T> base, List<T> guide) {
         Map<String, T> baseApps = base.stream()
-                .collect(Collectors.toMap(App::getName, app -> app));
+            .collect(Collectors.toMap(App::getName, app -> app));
 
         Map<String, T> guideApps = guide.stream()
-                .collect(Collectors.toMap(App::getName, app -> app));
+            .collect(Collectors.toMap(App::getName, app -> app));
 
         Set<String> baseOnly = new HashSet<>(baseApps.keySet());
         baseOnly.removeAll(guideApps.keySet());
@@ -113,12 +119,12 @@ public class DefaultGuideMerger implements GuideMerger {
         inBoth.retainAll(guideApps.keySet());
 
         List<T> merged = new ArrayList<>(baseOnly.stream()
-                .map(baseApps::get)
-                .toList());
+            .map(baseApps::get)
+            .toList());
 
         merged.addAll(guideOnly.stream()
-                .map(guideApps::get)
-                .toList());
+            .map(guideApps::get)
+            .toList());
 
         for (String name : inBoth) {
             T baseApp = baseApps.get(name);

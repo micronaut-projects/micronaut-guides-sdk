@@ -34,7 +34,11 @@ import jakarta.validation.constraints.NotNull;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.List;
 import java.util.function.Predicate;
@@ -96,9 +100,9 @@ public class DefaultWebsiteGenerator implements WebsiteGenerator {
 
     @Override
     public void generate(
-            @NonNull @NotNull File inputDirectory,
-            @NonNull @NotNull File outputDirectory,
-            @Nullable Predicate<Guide> condition) throws IOException {
+        @NonNull @NotNull File inputDirectory,
+        @NonNull @NotNull File outputDirectory,
+        @Nullable Predicate<Guide> condition) throws IOException {
         File guidesInputDirectory = new File(inputDirectory, guidesConfiguration.getGuidesDir());
         if (!guidesInputDirectory.exists()) {
             throw new ConfigurationException("Guides directory " + guidesInputDirectory.getAbsolutePath() + " not found");
@@ -141,9 +145,9 @@ public class DefaultWebsiteGenerator implements WebsiteGenerator {
      * @throws IOException If an I/O error occurs reading from the file.
      */
     protected void generate(
-            @NonNull File inputDirectory,
-            @NonNull List<? extends Guide> guides,
-            @NonNull File outputDirectory) throws IOException {
+        @NonNull File inputDirectory,
+        @NonNull List<? extends Guide> guides,
+        @NonNull File outputDirectory) throws IOException {
         for (Guide guide : guides) {
             generate(inputDirectory, guides, outputDirectory, guide);
         }

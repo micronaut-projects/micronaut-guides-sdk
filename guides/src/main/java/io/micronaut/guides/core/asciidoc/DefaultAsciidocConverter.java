@@ -21,8 +21,18 @@ import io.micronaut.guides.core.Guide;
 import jakarta.inject.Singleton;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import org.asciidoctor.*;
-import org.asciidoctor.extension.*;
+import org.asciidoctor.Asciidoctor;
+import org.asciidoctor.Attributes;
+import org.asciidoctor.AttributesBuilder;
+import org.asciidoctor.Options;
+import org.asciidoctor.OptionsBuilder;
+import org.asciidoctor.SafeMode;
+import org.asciidoctor.extension.BlockMacroProcessor;
+import org.asciidoctor.extension.BlockProcessor;
+import org.asciidoctor.extension.IncludeProcessor;
+import org.asciidoctor.extension.InlineMacroProcessor;
+import org.asciidoctor.extension.JavaExtensionRegistry;
+import org.asciidoctor.extension.Preprocessor;
 import org.slf4j.MDC;
 
 import java.io.File;
@@ -47,24 +57,24 @@ public class DefaultAsciidocConverter implements AsciidocConverter {
                              List<InlineMacroProcessor> inLineMacroProcessors,
                              List<Preprocessor> preProcessors) {
         attributesBuilder = Attributes.builder()
-                .sourceHighlighter(asciidocConfiguration.getSourceHighlighter())
-                .tableOfContents(asciidocConfiguration.getToc())
-                .attribute("toclevels", asciidocConfiguration.getToclevels())
-                .attribute("toc-title", "")
-                .sectionNumbers(asciidocConfiguration.getSectnums())
-                .attribute("idprefix", asciidocConfiguration.getIdprefix())
-                .attribute("idseparator", asciidocConfiguration.getIdseparator())
-                .showTitle(true)
-                .icons(asciidocConfiguration.getIcons())
-                .imagesDir(asciidocConfiguration.getImagesdir())
-                .noFooter(asciidocConfiguration.isNofooter());
+            .sourceHighlighter(asciidocConfiguration.getSourceHighlighter())
+            .tableOfContents(asciidocConfiguration.getToc())
+            .attribute("toclevels", asciidocConfiguration.getToclevels())
+            .attribute("toc-title", "")
+            .sectionNumbers(asciidocConfiguration.getSectnums())
+            .attribute("idprefix", asciidocConfiguration.getIdprefix())
+            .attribute("idseparator", asciidocConfiguration.getIdseparator())
+            .showTitle(true)
+            .icons(asciidocConfiguration.getIcons())
+            .imagesDir(asciidocConfiguration.getImagesdir())
+            .noFooter(asciidocConfiguration.isNofooter());
 
         optionsBuilder = Options.builder()
-                .eruby(asciidocConfiguration.getRuby())
-                .docType("book")
-                .safe(SafeMode.UNSAFE)
-                .toFile(false)
-                .option("header_footer", asciidocConfiguration.isHeaderFooter());
+            .eruby(asciidocConfiguration.getRuby())
+            .docType("book")
+            .safe(SafeMode.UNSAFE)
+            .toFile(false)
+            .option("header_footer", asciidocConfiguration.isHeaderFooter());
 
         if (StringUtils.isNotEmpty(asciidocConfiguration.getBaseDir())) {
             optionsBuilder.baseDir(new File(asciidocConfiguration.getBaseDir()));
@@ -84,7 +94,7 @@ public class DefaultAsciidocConverter implements AsciidocConverter {
                           @NonNull @NotNull File baseDir,
                           @NonNull AsciidocAttributeProvider attributeProvider) {
         attributeProvider.attributes()
-                .forEach((name, value) -> attributesBuilder.attribute(name, value));
+            .forEach((name, value) -> attributesBuilder.attribute(name, value));
         Object guide = attributeProvider.attributes().get(ATTRIBUTE_GUIDE);
         if (guide instanceof Guide g) {
             MDC.put("guide", g.getSlug());

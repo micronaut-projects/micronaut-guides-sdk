@@ -29,7 +29,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 import static io.micronaut.core.util.StringUtils.EMPTY_STRING;
 
@@ -174,18 +178,18 @@ class DefaultFilesTransferUtility implements FilesTransferUtility {
 
                 if (guide.getBase() != null) {
                     guides.stream()
-                            .filter(g -> g.getSlug().equals(guide.getBase()))
-                            .findFirst()
-                            .ifPresent(parentGuide -> {
-                                File baseDir = parentGuide.getFolder();
-                                String baseModule = guide.getBaseSourceModule() != null ? guide.getBaseSourceModule() : module;
-                                Path baseDestinationPath = Paths.get(outputDirectory.getAbsolutePath(), folder, appName, baseModule);
-                                try {
-                                    copyGuideSourceFiles(baseDir, baseDestinationPath, appName, guidesOption.getLanguage().toString(), true);
-                                } catch (IOException e) {
-                                    throw new RuntimeException(e);
-                                }
-                            });
+                        .filter(g -> g.getSlug().equals(guide.getBase()))
+                        .findFirst()
+                        .ifPresent(parentGuide -> {
+                            File baseDir = parentGuide.getFolder();
+                            String baseModule = guide.getBaseSourceModule() != null ? guide.getBaseSourceModule() : module;
+                            Path baseDestinationPath = Paths.get(outputDirectory.getAbsolutePath(), folder, appName, baseModule);
+                            try {
+                                copyGuideSourceFiles(baseDir, baseDestinationPath, appName, guidesOption.getLanguage().toString(), true);
+                            } catch (IOException e) {
+                                throw new RuntimeException(e);
+                            }
+                        });
 
                 }
 
@@ -235,9 +239,9 @@ class DefaultFilesTransferUtility implements FilesTransferUtility {
                     if (file.isDirectory()) {
                         try {
                             Files.walk(file.toPath())
-                                    .sorted(Comparator.reverseOrder())
-                                    .map(Path::toFile)
-                                    .forEach(File::delete);
+                                .sorted(Comparator.reverseOrder())
+                                .map(Path::toFile)
+                                .forEach(File::delete);
                         } catch (IOException e) {
                             LOG.warn("Failed to delete directory {}", file, e);
                         }
@@ -292,11 +296,11 @@ class DefaultFilesTransferUtility implements FilesTransferUtility {
                                @NonNull String folder,
                                @NonNull GuidesOption option) {
         Path path = Path.of(
-                "src",
-                folder,
-                option.getLanguage().getName(),
-                app.getPackageName().replace(".", "/"),
-                fileName + "." + option.getLanguage().getExtension());
+            "src",
+            folder,
+            option.getLanguage().getName(),
+            app.getPackageName().replace(".", "/"),
+            fileName + "." + option.getLanguage().getExtension());
         return path.toString();
     }
 
@@ -309,7 +313,7 @@ class DefaultFilesTransferUtility implements FilesTransferUtility {
         String licenseHeader = licenseLoader.getLicenseHeaderText();
         Arrays.stream(folder.listFiles()).forEach(file -> {
             if ((file.getPath().endsWith(EXTENSION_JAVA) || file.getPath().endsWith(EXTENSION_GROOVY) || file.getPath().endsWith(EXTENSION_KT))
-                    && !fileContainsText(file, "Licensed under")) {
+                && !fileContainsText(file, "Licensed under")) {
                 try {
                     String content = new String(Files.readAllBytes(file.toPath()));
                     Files.write(file.toPath(), (licenseHeader + content).getBytes());
